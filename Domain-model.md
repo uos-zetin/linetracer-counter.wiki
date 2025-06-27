@@ -1,13 +1,13 @@
 ## 도메인 모델(Domain model)
 ### 다이어그램
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/f8bceed8-4800-4751-8971-6bbc26a634df">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/7f425690-373e-4103-8877-3654aab4cb2c">
-  <img alt="domain model diagram" src="https://github.com/user-attachments/assets/7f425690-373e-4103-8877-3654aab4cb2c">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/ccf95010-84ad-4dd9-840a-dc4314e35540">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/9c99d83c-c34f-40df-9558-430abe0bbe23">
+  <img alt="domain model diagram" src="https://github.com/user-attachments/assets/9c99d83c-c34f-40df-9558-430abe0bbe23">
 </picture>
 
-- [light-image](https://github.com/user-attachments/assets/7f425690-373e-4103-8877-3654aab4cb2c)
-- [dark-image](https://github.com/user-attachments/assets/f8bceed8-4800-4751-8971-6bbc26a634df)
+- [light-image](https://github.com/user-attachments/assets/9c99d83c-c34f-40df-9558-430abe0bbe23)
+- [dark-image](https://github.com/user-attachments/assets/ccf95010-84ad-4dd9-840a-dc4314e35540)
 
 ### TypeScript 모델 예시 및 설명
 ```typescript
@@ -85,7 +85,6 @@ export interface Stopwatch {
   status: "started" | "stopped"; // 스톱워치 상태(시작/멈춤)
 }
 
-
 // --------------------------------------------------
 // CounterSensorData: 계수기 하드웨어 센서 데이터 모델
 // --------------------------------------------------
@@ -100,16 +99,15 @@ export interface CounterSensorData {
 // --------------------------------------------------
 /**
  * 계수기 상태 머신:
- * - IDLE: 초기화 및 대기 상태
+ * - IDLE/END: 초기화 및 대기 상태 = 주행 종료 상태
  * - START: 출발 감지 후 주행 중 상태
  * - END_ENTRY: 도착 감지 시 상태
- * - END: 도착 상태가 k초 이상 유지되면 주행 종료 상태로 전이
  * - ERROR: 센서 이상 감지 시 진입 가능 (옵션)
  *
  * 상태 전이 이벤트:
  * - startSensor >= startThreshold: START 전이
  * - endSensor >= endThreshold: END_ENTRY 전이
- * - endSensor < endThreshold k초 유지: END 전이
+ * - endSensor < endThreshold k초 유지: IDLE/END 전이
  */
-export type CounterState = "IDLE" | "START" | "END_ENTRY" | "END" | "ERROR";
+export type CounterState = "END" | "START" | "END_ENTRY" | "ERROR";
 ```

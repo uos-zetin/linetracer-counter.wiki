@@ -7,7 +7,7 @@
 ## 설계
 - [[Use case|Use case]]
 - [[Domain model|Domain model]]
-- [[System Design|System Design]]
+- [[System design|System design]]
 
 ## 버전관리 전략
 ### commit 메시지

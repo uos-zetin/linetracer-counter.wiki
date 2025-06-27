@@ -5,8 +5,8 @@
 - 대회 신청 페이지와 연동하여 대회 참가자 목록을 불러올 수 있는 기능 제공
 
 ## 설계
-- [[Use Case|Use Case]]
-- [[Domain Model|Domain Model]]
+- [[Use case|Use case]]
+- [[Domain model|Domain model]]
 
 ## 버전관리 전략
 ### commit 메시지

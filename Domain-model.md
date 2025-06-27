@@ -1,7 +1,13 @@
 ## 도메인 모델(Domain model)
 ### 다이어그램
-![image](https://github.com/user-attachments/assets/7f425690-373e-4103-8877-3654aab4cb2c#gh-light-mode-only)
-![image](https://github.com/user-attachments/assets/f8bceed8-4800-4751-8971-6bbc26a634df#gh-dark-mode-only)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/f8bceed8-4800-4751-8971-6bbc26a634df">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/7f425690-373e-4103-8877-3654aab4cb2c">
+  <img alt="domain model diagram" src="https://github.com/user-attachments/assets/7f425690-373e-4103-8877-3654aab4cb2c">
+</picture>
+
+- [light-image](https://github.com/user-attachments/assets/7f425690-373e-4103-8877-3654aab4cb2c)
+- [dark-image](https://github.com/user-attachments/assets/f8bceed8-4800-4751-8971-6bbc26a634df)
 
 ### TypeScript 모델 예시 및 설명
 ```typescript

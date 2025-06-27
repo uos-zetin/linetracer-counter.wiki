@@ -1,6 +1,7 @@
 ## 도메인 모델(Domain model)
 ### 다이어그램
-![image](https://github.com/user-attachments/assets/ca45b474-9444-4609-a616-233f437b9fe7)
+![image](https://github.com/user-attachments/assets/7f425690-373e-4103-8877-3654aab4cb2c#gh-light-mode-only)
+![image](https://github.com/user-attachments/assets/f8bceed8-4800-4751-8971-6bbc26a634df#gh-dark-mode-only)
 
 ### TypeScript 모델 예시 및 설명
 ```typescript
@@ -67,6 +68,17 @@ export interface TimerLog {
   startedAt: Date; // 타이머 시작 시각
   stoppedAt: Date | null; // 타이머 종료 시각 (null이면 진행 중)
 }
+
+// --------------------------------------------------
+// Stopwatch: 계수기 스톱워치 모델
+// --------------------------------------------------
+export interface Stopwatch {
+  id: string; // 등록된 스톱워치의 고유 ID
+  name: string; // 스톱워치를 쉽게 식별할 수 있는 이름
+  elapsedTime: number; // 스톱워치가 시작된 이후로 진행된 시간
+  status: "started" | "stopped"; // 스톱워치 상태(시작/멈춤)
+}
+
 
 // --------------------------------------------------
 // CounterSensorData: 계수기 하드웨어 센서 데이터 모델

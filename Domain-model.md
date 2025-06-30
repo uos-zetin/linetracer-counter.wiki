@@ -1,13 +1,13 @@
 ## 도메인 모델(Domain model)
 ### 다이어그램
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/b7d90f86-2bc5-41ae-8cd1-e12ec8c5c9fc">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/a8da3ef1-4471-450d-a84b-e81541e5eb49">
-  <img alt="domain model diagram" src="https://github.com/user-attachments/assets/a8da3ef1-4471-450d-a84b-e81541e5eb49">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/b0bb92e4-ad95-4549-a62f-70bd93f982e9">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/04e862f0-ca69-4475-baf3-08b832982a89">
+  <img alt="domain model diagram" src="https://github.com/user-attachments/assets/04e862f0-ca69-4475-baf3-08b832982a89">
 </picture>
 
-- [light-image](https://github.com/user-attachments/assets/a8da3ef1-4471-450d-a84b-e81541e5eb49)
-- [dark-image](https://github.com/user-attachments/assets/b7d90f86-2bc5-41ae-8cd1-e12ec8c5c9fc)
+- [light-image](https://github.com/user-attachments/assets/04e862f0-ca69-4475-baf3-08b832982a89)
+- [dark-image](https://github.com/user-attachments/assets/b0bb92e4-ad95-4549-a62f-70bd93f982e9)
 
 ### TypeScript 모델 예시 및 설명
 ```typescript
@@ -24,7 +24,6 @@ export interface Participant {
   orderRaw: number; // 원래 순번 (대회 신청 당시의 순번)
   order: number; // 현재 경연 순번
   givenTime: number; // 주어진 경연 시간 (단위: 초)
-  status: "waiting" | "running" | "finished" | "withdrawn"; // 경연 상태
 }
 
 // --------------------------------------------------
@@ -35,7 +34,7 @@ export interface ManualRecord {
   value: number; // 주행 시간 (단위: 초)
   recorderName: string; // 수동 계수자 이름
   recordedAt: Date; // 수동 계수 시각
-  recordId: string | null; // 수동 계수값이 취합되어 반영된 Record ID (null이면 미반영)
+  invalidatedAt: Date | null; // 더 이상 해당 수동 계수가 안 쓰이는 시각, null인 경우 취합될 수 있는 정보를 말함
 }
 
 // --------------------------------------------------
@@ -62,6 +61,16 @@ export interface Division {
 }
 
 // --------------------------------------------------
+// DivisionState: 경연 단위 모델 상태 정보
+// --------------------------------------------------
+export interface DivisionState {
+  id: string; // 경연 상태 ID
+  divisionId: string; // 경연 ID
+  runnerId: string; // 현재 경연자 ID
+  stopwatchId: string | null; // 연결된 스톱워치 ID
+}
+
+// --------------------------------------------------
 // TimerLog: 타이머 시작 및 종료 시각 로그
 // --------------------------------------------------
 export interface TimerLog {
@@ -85,6 +94,7 @@ export interface Stopwatch {
 // CounterSensorData: 계수기 하드웨어 센서 데이터 모델
 // --------------------------------------------------
 export interface CounterSensorData {
+  stopwatchId: string; // 스톱워치 ID
   timestamp: number; // Unix Timestamp (ms), 계수가 H/W 측 시각
   startSensor: number; // 출발 센서 값 (0~255)
   endSensor: number; // 도착 센서 값 (0~255)
@@ -98,12 +108,11 @@ export interface CounterSensorData {
  * - IDLE/END: 초기화 및 대기 상태 = 주행 종료 상태
  * - START: 출발 감지 후 주행 중 상태
  * - END_ENTRY: 도착 감지 시 상태
- * - ERROR: 센서 이상 감지 시 진입 가능 (옵션)
  *
  * 상태 전이 이벤트:
  * - startSensor >= startThreshold: START 전이
  * - endSensor >= endThreshold: END_ENTRY 전이
  * - endSensor < endThreshold k초 유지: IDLE/END 전이
  */
-export type CounterState = "END" | "START" | "END_ENTRY" | "ERROR";
+export type CounterState = "END" | "START" | "END_ENTRY";
 ```

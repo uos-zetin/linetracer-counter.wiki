@@ -1,13 +1,13 @@
 ## 도메인 모델(Domain model)
 ### 다이어그램
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/ccf95010-84ad-4dd9-840a-dc4314e35540">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/9c99d83c-c34f-40df-9558-430abe0bbe23">
-  <img alt="domain model diagram" src="https://github.com/user-attachments/assets/9c99d83c-c34f-40df-9558-430abe0bbe23">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/b7d90f86-2bc5-41ae-8cd1-e12ec8c5c9fc">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/a8da3ef1-4471-450d-a84b-e81541e5eb49">
+  <img alt="domain model diagram" src="https://github.com/user-attachments/assets/a8da3ef1-4471-450d-a84b-e81541e5eb49">
 </picture>
 
-- [light-image](https://github.com/user-attachments/assets/9c99d83c-c34f-40df-9558-430abe0bbe23)
-- [dark-image](https://github.com/user-attachments/assets/ccf95010-84ad-4dd9-840a-dc4314e35540)
+- [light-image](https://github.com/user-attachments/assets/a8da3ef1-4471-450d-a84b-e81541e5eb49)
+- [dark-image](https://github.com/user-attachments/assets/b7d90f86-2bc5-41ae-8cd1-e12ec8c5c9fc)
 
 ### TypeScript 모델 예시 및 설명
 ```typescript
@@ -16,9 +16,9 @@
 // --------------------------------------------------
 export interface Participant {
   id: string; // 경연자 ID
-  competitionId: string; // 소속 경연 ID (FK)
+  divisionId: string; // 소속 경연 ID (FK)
   name: string; // 경연자 이름
-  affiliation: string; // 소속
+  team: string; // 소속
   robotName: string; // 로봇 이름
   comment: string; // 하고 싶은 말
   orderRaw: number; // 원래 순번 (대회 신청 당시의 순번)
@@ -52,11 +52,11 @@ export interface Record {
 }
 
 // --------------------------------------------------
-// Competition: 경연 단위 모델
+// Division: 경연 단위 모델
 // --------------------------------------------------
-export interface Competition {
-  id: string; // 경연 ID
-  name: string; // 경연 이름
+export interface Division {
+  id: string; // 경연 부문 ID
+  name: string; // 경연 부문 이름
   description: string; // 경연 설명
   status: "ready" | "running" | "closed"; // 경연 상태
 }
@@ -78,7 +78,7 @@ export interface Stopwatch {
   id: string; // 등록된 스톱워치의 고유 ID
   name: string; // 스톱워치를 쉽게 식별할 수 있는 이름
   elapsedTime: number; // 스톱워치가 시작된 이후로 진행된 시간
-  status: "started" | "stopped"; // 스톱워치 상태(시작/멈춤)
+  status: "started" | "stopped" | "reset"; // 스톱워치 상태(시작/멈춤)
 }
 
 // --------------------------------------------------
